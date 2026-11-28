@@ -399,17 +399,20 @@ f.addEventListener('submit',async ev=>{ev.preventDefault();const s=L[cur]||L.en;
 
 const $=id=>document.getElementById(id);
 let cur='en';
+const DX={};
+function loadDX(l){if(l==='en'||DX[l])return;fetch('i18n/dossier_'+l+'.json?v=1').then(r=>r.ok?r.json():null).then(j=>{if(j){DX[l]=j;if(cur===l)render()}}).catch(()=>{})}
 const fmt=(iso)=>{try{return new Date(iso).toLocaleString(cur==='zh'?'zh-CN':cur,{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'America/Toronto'})}catch(_){return iso}};
 const live=e=>!e.at||Date.parse(e.at)<=Date.now();
 function render(){
- const s=L[cur];
+ const s=L[cur],dx=DX[cur]||{};
  document.documentElement.lang=cur;document.documentElement.dir=s.rtl?'rtl':'ltr';
  document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(s[k])el.textContent=s[k]});
  $('rows').innerHTML=EPS.filter(live).map(e=>{
+  const tx=dx[e.n]||{};
   const on=live(e),epl=cur==='zh'?`${s.ep}${e.n}集`:`${s.ep} ${e.n}`;
   return `<article class="row${on?'':' soon'}" data-n="${e.n}" tabindex="0">
    <div class="yr">${e.y}</div>
-   <div><div class="place">${e.place}</div><h3>${e.t}</h3>${e.img?`<div class="mini"><img src="${e.img}" alt="" loading="lazy"></div>`:''}<p class="ev">${e.ev}</p><div class="ep">${epl}</div>${DOSSIER[e.n]?`<details class="dos"><summary>${s.full||'Full history and sources'}</summary>${DOSSIER[e.n].detail.split(/\n\n+/).map(p=>`<p>${p}</p>`).join('')}<ol>${DOSSIER[e.n].sources.map(x=>`<li><a href="${x.url}" target="_blank" rel="noopener">${x.label}</a></li>`).join('')}</ol></details>`:''}</div>
+   <div><div class="place">${tx.place||e.place}</div><h3>${e.t}</h3>${e.img?`<div class="mini"><img src="${e.img}" alt="" loading="lazy"></div>`:''}<p class="ev">${tx.ev||e.ev}</p><div class="ep">${epl}</div>${DOSSIER[e.n]?`<details class="dos"><summary>${s.full||dx._full||'Full history and sources'}</summary>${(tx.detail||DOSSIER[e.n].detail).split(/\n\n+/).map(p=>`<p>${p}</p>`).join('')}<ol>${DOSSIER[e.n].sources.map(x=>`<li><a href="${x.url}" target="_blank" rel="noopener">${x.label}</a></li>`).join('')}</ol></details>`:''}</div>
    <div class="acts">${on?`<a href="${YT(e.id)}" target="_blank" rel="noopener">${s.watchEp}</a>`:`<span class="when">${s.premieres} ${fmt(e.at)}</span>`}<a class="h" href="${W(e.src)}" target="_blank" rel="noopener">${s.readHist}</a></div>
   </article>`}).join('');
  $('extras').innerHTML=EXTRAS.map(e=>`<a class="ex" href="${YT(e.id)}" target="_blank" rel="noopener"><img src="${e.img}" alt="" loading="lazy"><div><b>${e.t}</b><span>${e.s}</span></div></a>`).join('');
@@ -421,8 +424,8 @@ sel.innerHTML=Object.entries(L).map(([k,v])=>`<option value="${k}">${v.n}</optio
 let saved=null;try{saved=localStorage.getItem('ev_lang')}catch(_){}
 const nl=(navigator.language||'en').slice(0,2);
 cur=saved&&L[saved]?saved:(L[nl]?nl:'en');sel.value=cur;
-sel.addEventListener('change',()=>{cur=sel.value;try{localStorage.setItem('ev_lang',cur)}catch(_){}render()});
-render();
+sel.addEventListener('change',()=>{cur=sel.value;try{localStorage.setItem('ev_lang',cur)}catch(_){}render();loadDX(cur)});
+render();loadDX(cur);
 // stills
 $('strip').innerHTML=STILLS.map(([f,e,c])=>`<figure class="still"><img src="${f}" alt="${c}" loading="lazy"><figcaption><b>${e}</b>, ${c}</figcaption></figure>`).join('');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
