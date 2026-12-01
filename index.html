@@ -466,7 +466,7 @@ new IntersectionObserver(es=>es.forEach(x=>era.classList.toggle('on',x.isInterse
 function pickRow(){const mid=innerHeight*.5;let best=null,bd=1e9;rowsEl.querySelectorAll('.row').forEach(r=>{const b=r.getBoundingClientRect(),d=Math.abs(b.top+b.height/2-mid);if(d<bd){bd=d;best=r}});if(best&&bd<innerHeight*.5)goTo(+best.dataset.n)}
 addEventListener('scroll',()=>requestAnimationFrame(pickRow),{passive:true});
 // shots from every episode across the top
-const shots=EPS.filter(live).map(e=>`<button type="button" data-n="${e.n}" aria-label="Watch episode ${e.n}: ${e.t.replace(/"/g,'&quot;')}"><img src="tb${e.n}.jpg" srcset="tb${e.n}.jpg 1920w, bg${e.n}.jpg 3840w" sizes="(max-width:760px) 85vw, 110vh" alt="" decoding="async"></button>`).join('');$('reelTr').innerHTML=shots+shots;
+const shots=EPS.filter(live).map(e=>`<button type="button" data-n="${e.n}" aria-label="Watch episode ${e.n}: ${e.t.replace(/"/g,'&quot;')}"><img src="${e.img||('tb'+e.n+'.jpg')}" srcset="${e.img||('tb'+e.n+'.jpg')} 1920w, bg${e.n}.jpg${e.n==15?'?v=2':''} 3840w" sizes="(max-width:760px) 85vw, 110vh" alt="" decoding="async"></button>`).join('');$('reelTr').innerHTML=shots+shots;
 // click a shot: go straight to that episode below and play it there
 function watchEp(n){const e=EPS.find(x=>x.n==n);const row=document.querySelector(`.row[data-n="${n}"]`);if(!e||!row)return;
  document.querySelectorAll('.inl').forEach(x=>x.remove());
