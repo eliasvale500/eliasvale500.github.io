@@ -204,6 +204,14 @@ footer p{max-width:60ch}
 @media (max-width:760px){footer .w{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.door{height:100vh}.still,.peekx{transition:none}}
 .xlinks{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 26px;font:600 15px var(--sans)}.xlinks a{color:var(--ember);text-decoration:none;border:1px solid var(--ember);border-radius:3px;padding:8px 16px}.xlinks a:hover{background:var(--ember);color:#140f0c}
+.hrow{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,64px)}.hrow .hlogo{margin:4px 0 0}
+.hcard{display:block;flex:none;width:clamp(150px,14vw,220px);text-decoration:none;border:1px solid rgba(224,154,62,.65);border-radius:6px;overflow:hidden;background:#100c09;box-shadow:0 12px 34px rgba(0,0,0,.6);transition:transform .25s,box-shadow .25s;animation:hglow 3.2s ease-in-out infinite}
+.hcard img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hcard span{display:block;padding:9px 10px;font:600 14px var(--sans);color:var(--ember);letter-spacing:.08em;text-transform:uppercase}
+.hcard:hover,.hcard:focus-visible{transform:translateY(-4px) scale(1.04);box-shadow:0 0 30px rgba(224,154,62,.6)}
+@keyframes hglow{50%{box-shadow:0 0 24px rgba(224,154,62,.38)}}
+@media (max-width:760px){.hrow{flex-wrap:wrap;gap:12px}.hrow .hlogo{order:-1;flex-basis:100%;margin:4px auto 6px}.hcard{width:min(40vw,170px)}.hcard span{font-size:13px;padding:7px 8px}}
+@media (prefers-reduced-motion:reduce){.hcard{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -221,7 +229,7 @@ footer p{max-width:60ch}
   <div class="reel" id="reel"><div class="tr" id="reelTr"></div><button type="button" class="rnav prev" id="rPrev" aria-label="Previous pictures">&#8249;</button><button type="button" class="rnav next" id="rNext" aria-label="Next pictures">&#8250;</button></div>
   <div class="title" id="title">
    <h1>Elias Vale</h1>
-   <img class="hlogo" src="logo.webp?v=2" alt="Elias Vale: The Last Witness. Born in 500 AD. I will never die." width="1400" height="940" fetchpriority="high">
+   <div class="hrow"><a class="hcard" href="book.html"><img src="card_book.jpg" alt="" width="760" height="570"><span data-t="navBook">The Book</span></a><img class="hlogo" src="logo.webp?v=2" alt="Elias Vale: The Last Witness. Born in 500 AD. I will never die." width="1400" height="940" fetchpriority="high"><a class="hcard" href="map.html"><img src="card_map.jpg" alt="" width="760" height="570"><span data-t="navMap">Map</span></a></div>
    <p class="tl" data-t="tagline">He was born in the year 500. He is still alive. And he was there.</p>
   </div>
   <div class="cue" id="cue" data-t="scroll">Scroll to open the door</div>
