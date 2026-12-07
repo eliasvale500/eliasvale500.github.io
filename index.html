@@ -203,6 +203,7 @@ footer .w{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 footer p{max-width:60ch}
 @media (max-width:760px){footer .w{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.door{height:100vh}.still,.peekx{transition:none}}
+.xlinks{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 26px;font:600 15px var(--sans)}.xlinks a{color:var(--ember);text-decoration:none;border:1px solid var(--ember);border-radius:3px;padding:8px 16px}.xlinks a:hover{background:var(--ember);color:#140f0c}
 </style>
 </head>
 <body>
@@ -284,7 +285,7 @@ footer p{max-width:60ch}
 </div></section>
 <section class="ledger" id="ledger"><div class="w">
  <h2 class="big" data-t="ledgerT">Elias's ledger</h2>
- <p class="lead" data-t="ledgerS">Every disaster he has seen, in order. Each entry opens the episode and the history it comes from.</p>
+ <p class="lead" data-t="ledgerS">Every disaster he has seen, in order. Each entry opens the episode and the history it comes from.</p><p class="xlinks"><a href="map.html" data-t="navMap">Map</a><a href="book.html" data-t="navBook">The Book</a></p>
  <div class="rows" id="rows"></div>
  <div class="extras" id="extras"></div>
 </div></section>
