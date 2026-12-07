@@ -38,9 +38,11 @@ main{display:grid;grid-template-rows:auto 1fr;height:calc(100vh - 57px);height:c
 .road{background:none;border:1px solid var(--ember);color:var(--ember);border-radius:3px;padding:8px 14px;font:14px var(--sans);cursor:pointer}
 .road[aria-pressed="true"]{background:var(--ember);color:#140f0c}
 #map{width:100%;height:100%;min-height:420px;background:#0b0907}
+.leaflet-tile-pane{filter:invert(1) grayscale(1) sepia(.55) brightness(.62) contrast(1.15)}
 .leaflet-container{font:15px/1.45 var(--sans)}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#1b1511;color:var(--parch);border:1px solid #33291f}
 .leaflet-popup-content{margin:12px 14px;width:min(300px,70vw)!important}
+.pp{max-height:min(60vh,520px);overflow:auto;padding-inline-end:4px}
 .pp h3{font:400 20px/1.2 var(--serif);margin-bottom:6px}
 .pp .e{border-top:1px solid #33291f;padding-top:10px;margin-top:10px}
 .pp .e:first-of-type{border-top:0;margin-top:0;padding-top:0}
@@ -88,10 +90,10 @@ sel.addEventListener('change',()=>{cur=sel.value;try{localStorage.setItem('ev_la
 const PTS=[["Constantinople", 41.0086, 28.9802, [1, 2, 3, 4, 6, 9, 11, 14, 15, 16]], ["Pelusium, Egypt", 31.0422, 32.5447, [5]], ["Rome", 41.8902, 12.4922, [7, 8]], ["Jerusalem", 31.7767, 35.2345, [10]], ["The Yarmouk, Syria", 32.8, 35.9, [12]], ["Amwas (Emmaus), Palestine", 31.8389, 34.9894, [13]], ["The Guadalete, Spain", 36.68, -6.1, [16]], ["Poitiers", 46.5802, 0.3404, [17]], ["Lindisfarne", 55.669, -1.801, [17]], ["Fontenoy, Burgundy", 47.639, 3.286, [18]], ["Paris", 48.853, 2.3499, [18, 19]], ["Luni, Italy", 44.064, 10.018, [18]], ["Chippenham", 51.458, -2.116, [19]], ["Edington", 51.277, -2.103, [19]], ["Rouen, Normandy", 49.4431, 1.0993, [19]]];const PATH=["Constantinople", "Pelusium, Egypt", "Constantinople", "Rome", "Constantinople", "Jerusalem", "Constantinople", "The Yarmouk, Syria", "Amwas (Emmaus), Palestine", "Constantinople", "The Guadalete, Spain", "Constantinople", "Poitiers", "Lindisfarne", "Fontenoy, Burgundy", "Paris", "Luni, Italy", "Chippenham", "Edington", "Paris", "Rouen, Normandy"];
 const live=new Set(EPS.map(e=>e.n));
 const map=L.map('map',{worldCopyJump:true,zoomControl:true,minZoom:3,maxZoom:10}).setView([42,14],4);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
 const markers=[];
 function popup(p){const eps=p[3].filter(n=>live.has(n)).map(n=>EPS.find(e=>e.n===n));
- return `<div class="pp"><h3>${esc(p[0])}</h3>`+eps.map(e=>{const t=tx(e.n);return `<div class="e"><div class="y">${esc(epLabel(e.n))} · <bdi dir="ltr">${esc(e.y)}</bdi></div><b dir="ltr">${esc(e.t)}</b><img src="${esc(e.img)}" alt="" loading="lazy"><p>${esc(t.ev||e.ev)}</p><a href="${yt(e.id)}" target="_blank" rel="noopener">${esc(UI[cur].watch)} ›</a><a href="book.html#ep${e.n}">${esc(UI[cur].inBook)} ›</a></div>`}).join('')+'</div>'}
+ return `<div class="pp"><h3>${esc(p[0])}</h3>`+eps.map(e=>{const t=tx(e.n);return `<div class="e"><div class="y">${esc(epLabel(e.n))} · <bdi dir="ltr">${esc(e.y)}</bdi></div><b dir="ltr">${esc(e.t)}</b><p>${esc(t.ev||e.ev)}</p><a href="${yt(e.id)}" target="_blank" rel="noopener">${esc(UI[cur].watch)} ›</a><a href="book.html#ep${e.n}">${esc(UI[cur].inBook)} ›</a></div>`}).join('')+'</div>'}
 function render(){applyUI();markers.forEach(m=>m.remove());markers.length=0;
  PTS.forEach(p=>{if(!p[3].some(n=>live.has(n)))return;
   const m=L.marker([p[1],p[2]],{icon:L.divIcon({className:'',html:`<div class="pin${p[3].length>2?' many':''}"></div>`,iconSize:[26,26],iconAnchor:[13,13]}),title:p[0],keyboard:true})
